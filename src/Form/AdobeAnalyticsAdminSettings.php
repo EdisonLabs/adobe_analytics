@@ -5,6 +5,7 @@ namespace Drupal\adobe_analytics\Form;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Link;
+use Drupal\user\Entity\Role;
 
 /**
  * Build the configuration form.
@@ -475,7 +476,7 @@ class AdobeAnalyticsAdminSettings extends ConfigFormBase {
     ];
 
     $roles = [];
-    foreach (user_roles() as $role) {
+    foreach (Role::loadMultiple() as $role) {
       $roles[$role->id()] = $role->label();
     }
 
